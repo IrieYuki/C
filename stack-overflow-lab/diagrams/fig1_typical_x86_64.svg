@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="720" viewBox="0 0 900 720" role="img" aria-label="typical x86-64 stack frame">
+  <defs>
+    <marker id="a1" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <marker id="a2" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <style>
+    text{font-family:'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#111827}
+    .t{font-size:22px;font-weight:700}
+    .s{font-size:13px;fill:#6b7280}
+    .l{font-size:15px}
+    .sm{font-size:12px;fill:#4b5563}
+  </style>
+  <rect width="900" height="720" fill="#ffffff"/>
+  <text x="36" y="42" class="t">图 1　教科书典型栈帧布局（x86-64，理论示意）</text>
+  <text x="36" y="68" class="s">缓冲区在低地址，返回地址在缓冲区上方 —— 越界写入直接命中控制信息</text>
+
+  <line x1="120" y1="100" x2="120" y2="540" stroke="#9ca3af" stroke-width="2" marker-end="url(#a1)"/>
+  <text x="128" y="112" class="sm">高地址</text>
+  <text x="128" y="536" class="sm">低地址（栈向此方向增长）</text>
+
+  <rect x="260" y="110" width="420" height="64" rx="8" fill="#f9fafb" stroke="#9ca3af" stroke-dasharray="6 4"/>
+  <text x="470" y="148" text-anchor="middle" class="l">调用者的栈帧（更早压入）</text>
+
+  <rect x="260" y="174" width="420" height="60" rx="8" fill="#fecaca" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="470" y="210" text-anchor="middle" class="l">返回地址（8 字节）</text>
+
+  <rect x="260" y="234" width="420" height="60" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+  <text x="470" y="262" text-anchor="middle" class="l">saved RBP</text>
+  <text x="470" y="282" text-anchor="middle" class="sm">rbp 指向这里</text>
+
+  <rect x="260" y="294" width="420" height="60" rx="8" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="470" y="322" text-anchor="middle" class="l">char buf[8]</text>
+  <text x="470" y="342" text-anchor="middle" class="sm">strcpy 的起点</text>
+
+  <rect x="260" y="354" width="420" height="60" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+  <text x="470" y="382" text-anchor="middle" class="l">其他局部变量</text>
+  <text x="470" y="402" text-anchor="middle" class="sm">地址更低</text>
+
+  <rect x="260" y="414" width="420" height="60" rx="8" fill="#f9fafb" stroke="#9ca3af" stroke-dasharray="6 4"/>
+  <text x="470" y="450" text-anchor="middle" class="l">更低地址方向</text>
+
+  <line x1="725" y1="360" x2="725" y2="196" stroke="#dc2626" stroke-width="3" marker-end="url(#a2)"/>
+  <text x="745" y="300" transform="rotate(-90 745 300)" class="sm" fill="#b91c1c">越界写入方向（向高地址）</text>
+
+  <text x="36" y="580" class="sm">x86-64 上返回地址位于 [rbp+8]，saved RBP 位于 [rbp]；缓冲区紧贴 saved RBP 下方。</text>
+  <text x="36" y="604" class="sm">所以 8 字节缓冲区只要多写 8 字节就碰到 saved RBP，再多就碰到返回地址 —— 经典 16～24 字节实验的来源。</text>
+  <text x="36" y="628" class="sm">这张图是 x86-64 的典型布局，不是本机结果；本机是 aarch64，实测见 图 2 与 图 3。</text>
+</svg>
