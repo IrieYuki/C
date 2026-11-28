@@ -1,0 +1,17 @@
+# 编译产物（与架构绑定，可由源码重建）
+layout_probe
+layout_swap
+layout_swap_asan
+layout_swap_canary
+layout_swap_O2
+layout_swap_O2_nofp
+layout_swap_pac
+layout_swap_paconly
+vuln_nocanary
+callchain
+
+# 通用
+*.o
+*.out
+__pycache__/
+.DS_Store
