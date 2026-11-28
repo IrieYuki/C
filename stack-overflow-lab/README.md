@@ -47,6 +47,7 @@ gcc -g -O0 -fno-stack-protector -o layout_swap layout_swap.c
 | `evidence/logs/05_gdb_trace.txt` | 单步追踪（失败版，保留以记录问题） |
 | `evidence/logs/06_gdb_trace_fixed.txt` | 单步追踪（修正版） |
 | `evidence/logs/07_canary_layout.txt` | canary 字节翻转与检查调用栈 |
+| `evidence/screenshots/` | 五张终端截图（Canary、ASLR、GDB、NX、PAC） |
 
 ## 进度
 
@@ -55,4 +56,4 @@ gcc -g -O0 -fno-stack-protector -o layout_swap layout_swap.c
 - [x] 模块三：GDB 调试
 - [x] 模块四：防护机制
 - [x] 模块五：报告整理（正文初稿见 `report/report.md`）
-- [ ] 截图补齐（`evidence/screenshots/`）
+- [x] 截图补齐（`evidence/screenshots/`）
