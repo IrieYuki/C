@@ -499,3 +499,27 @@ gdb -q -x gdb_trace2.cmd ./layout_swap
 | BTI | 分支目标识别，限制间接跳转的落点 |
 | GCS | 保护性控制栈（影子栈） |
 | 红区 | ASan 在对象周围插入的不可访问区域 |
+
+### 9.4 实验证据截图
+
+以下截图均在本机 Kali 虚拟机中实际运行产生，命令与输出同时保留。
+
+![Canary 触发：9 个 A 导致 stack smashing detected，退出码 134](../evidence/screenshots/01_canary.png)
+
+图 4　Canary 检测到哨兵被改写，进程收到 SIGABRT（134）。
+
+![ASLR 开关对照：开启时地址随机，setarch -R 后固定](../evidence/screenshots/02_aslr.png)
+
+图 5　ASLR 开启与关闭时的栈地址对照。
+
+![GDB 单步：strcpy 前后内存与 ldp 之后的寄存器](../evidence/screenshots/03_gdb_ret.png)
+
+图 6　`strcpy` 写入前后，`buf+24` 处的返回地址由 `0x…2f1c` 变为 `0x…2f00`；`ldp` 之后 check 仍能正确返回。
+
+![NX：GNU_STACK 为 RW，运行时栈为 rw-p](../evidence/screenshots/04_nx.png)
+
+图 7　栈页不可执行。
+
+![PAC：24 个 A 导致 SIGILL，退出码 132](../evidence/screenshots/05_pac.png)
+
+图 8　PAC 验签失败，返回地址变为中毒值。
