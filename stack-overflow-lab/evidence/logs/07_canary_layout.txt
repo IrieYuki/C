@@ -1,0 +1,40 @@
+Reading symbols from ./layout_swap_canary...
+Breakpoint 1 at 0x914: file layout_swap.c, line 13.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/aarch64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, check (input=0xffffffffef08 "AAAAAAAAA") at layout_swap.c:13
+13	    strcpy(buf, input);
+
+=== before strcpy ===
+$1 = (char (*)[8]) 0xffffffffe970
+$2 = (int *) 0xffffffffe96c
+0xffffffffe950:	0x0000000000000000	0x0000ffffffffef08
+0xffffffffe960:	0x0000000000000000	0x00000000f7ffa000
+0xffffffffe970:	0x0000000000000000	0x9dcd77f985da0100
+0xffffffffe980:	0x0000ffffffffe9b0	0x0000aaaaaaaa09c8
+14	    printf("after strcpy is_admin = %d\n", is_admin);
+
+=== after strcpy (9 A's) ===
+0xffffffffe950:	0x0000000000000000	0x0000ffffffffef08
+0xffffffffe960:	0x0000000000000000	0x00000000f7ffa000
+0xffffffffe970:	0x4141414141414141	0x9dcd77f985da0041
+0xffffffffe980:	0x0000ffffffffe9b0	0x0000aaaaaaaa09c8
+*** stack smashing detected ***: terminated
+
+Program received signal SIGABRT, Aborted.
+__pthread_kill_implementation (threadid=281474842447680, signo=signo@entry=6, no_tid=no_tid@entry=0) at ./nptl/pthread_kill.c:44
+⚠️ warning: 44	./nptl/pthread_kill.c: No such file or directory
+
+=== after abort ===
+#0  __pthread_kill_implementation (threadid=281474842447680, signo=signo@entry=6, no_tid=no_tid@entry=0) at ./nptl/pthread_kill.c:44
+#1  0x0000fffff7e6b878 [PAC] in __pthread_kill_internal (threadid=<optimized out>, signo=6) at ./nptl/pthread_kill.c:89
+#2  0x0000fffff7e177bc in __GI_raise (sig=sig@entry=6) at ../sysdeps/posix/raise.c:26
+#3  0x0000fffff7e02720 [PAC] in __GI_abort () at ./stdlib/abort.c:77
+#4  0x0000fffff7e5e858 [PAC] in __libc_message_impl (vma_name=vma_name@entry=0xfffff7f44308 "glibc: fatal", fmt=fmt@entry=0xfffff7f4a518 "*** %s ***: terminated\n")
+    at ../sysdeps/posix/libc_fatal.c:138
+#5  0x0000fffff7eddf64 [PAC] in __libc_message_wrapper (vmaname=0xfffff7f44308 "glibc: fatal", fmt=0xfffff7f4a518 "*** %s ***: terminated\n") at ../include/stdio.h:203
+#6  __GI___fortify_fail (msg=msg@entry=0xfffff7f4a530 "stack smashing detected") at ./debug/fortify_fail.c:24
+#7  0x0000fffff7edf138 [PAC] in __stack_chk_fail () at ./debug/stack_chk_fail.c:24
+#8  0x0000aaaaaaaa0958 [PAC] in check (input=0xffffffffef08 "AAAAAAAAA") at layout_swap.c:15
+#9  0x0000aaaaaaaa09c8 in main (argc=2, argv=0xffffffffeb48) at layout_swap.c:24

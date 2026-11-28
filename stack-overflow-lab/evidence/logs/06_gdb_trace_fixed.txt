@@ -1,0 +1,59 @@
+Reading symbols from ./layout_swap...
+Breakpoint 1 at 0x83c: file layout_swap.c, line 13.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/aarch64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, check (input=0xffffffffef07 'A' <repeats 24 times>) at layout_swap.c:13
+13	    strcpy(buf, input);
+
+=== A. BEFORE strcpy ===
+=> 0xaaaaaaaa083c <check+84>:	add	x0, sp, #0x20
+   0xaaaaaaaa0840 <check+88>:	ldr	x1, [sp, #24]
+   0xaaaaaaaa0844 <check+92>:	bl	0xaaaaaaaa0690 <strcpy@plt>
+   0xaaaaaaaa0848 <check+96>:	ldr	w0, [sp, #44]
+   0xaaaaaaaa084c <check+100>:	mov	w1, w0
+   0xaaaaaaaa0850 <check+104>:	adrp	x0, 0xaaaaaaaa0000
+   0xaaaaaaaa0854 <check+108>:	add	x0, x0, #0x918
+   0xaaaaaaaa0858 <check+112>:	bl	0xaaaaaaaa06a0 <printf@plt>
+0xffffffffe998:	0x0000ffffffffef07	0x0000fffff7ff4170
+0xffffffffe9a8:	0x0000000000000000	0x0000ffffffffeae0
+0xffffffffe9b8:	0x0000fffff7e02f1c	0x0000ffffffffeb58
+14	    printf("after strcpy is_admin = %d\n", is_admin);
+
+=== B. AFTER strcpy ===
+0xffffffffe998:	0x0000ffffffffef07	0x4141414141414141
+0xffffffffe9a8:	0x4141414141414141	0x4141414141414141
+0xffffffffe9b8:	0x0000fffff7e02f00	0x0000ffffffffeb58
+x29            0xffffffffe980      281474976704896
+x30            0xaaaaaaaa0848      187649984432200
+
+=== C. AT check EPILOGUE ===
+check (input=0xffffffffef07 'A' <repeats 24 times>) at layout_swap.c:15
+15	}
+=> 0xaaaaaaaa085c <check+116>:	nop
+   0xaaaaaaaa0860 <check+120>:	ldp	x29, x30, [sp], #48
+   0xaaaaaaaa0864 <check+124>:	ret
+0x0000aaaaaaaa0860	15	}
+0x0000aaaaaaaa0864	15	}
+
+=== D. AFTER ldp (check) ===
+x29            0xffffffffe9b0      281474976704944
+x30            0xaaaaaaaa08b4      187649984432308
+sp             0xffffffffe9b0      0xffffffffe9b0
+main (argc=2, argv=0xffffffffeb58) at layout_swap.c:25
+25	    return 0;
+
+=== E. AFTER ret (check) ===
+pc             0xaaaaaaaa08b4      0xaaaaaaaa08b4 <main+76>
+x29            0xffffffffe9b0      281474976704944
+x30            0xaaaaaaaa08b4      187649984432308
+
+=== F. FAULT ===
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000fffff7e02f00 in __libc_start_call_main (main=main@entry=0xaaaaaaaa0868 <main>, argc=argc@entry=2, argv=argv@entry=0xffffffffeb58)
+    at ../sysdeps/nptl/libc_start_call_main.h:59
+⚠️ warning: 59	../sysdeps/nptl/libc_start_call_main.h: No such file or directory
+pc             0xfffff7e02f00      0xfffff7e02f00 <__libc_start_call_main+96>
+x29            0x4141414141414141  4702111234474983745
+x30            0xfffff7e02f00      281474840407808

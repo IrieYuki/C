@@ -1,0 +1,54 @@
+Reading symbols from ./layout_swap...
+Breakpoint 1 at 0x83c: file layout_swap.c, line 13.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/aarch64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, check (input=0xffffffffef08 'A' <repeats 24 times>) at layout_swap.c:13
+13	    strcpy(buf, input);
+
+=== 1. BEFORE strcpy ===
+0xffffffffe998:	0x0000ffffffffef08	0x0000fffff7ff4170
+0xffffffffe9a8:	0x0000000000000000	0x0000ffffffffeae0
+0xffffffffe9b8:	0x0000fffff7e02f1c	0x0000ffffffffeb58
+x29            0xffffffffe980      281474976704896
+x30            0xaaaaaaaa083c      187649984432188
+0x0000aaaaaaaa0840	13	    strcpy(buf, input);
+
+=== 2. AFTER strcpy ===
+0xffffffffe998:	0x0000ffffffffef08	0x0000fffff7ff4170
+0xffffffffe9a8:	0x0000000000000000	0x0000ffffffffeae0
+0xffffffffe9b8:	0x0000fffff7e02f1c	0x0000ffffffffeb58
+x29            0xffffffffe980      281474976704896
+x30            0xaaaaaaaa083c      187649984432188
+
+=== 3. AT check EPILOGUE ===
+check (input=0xffffffffef08 'A' <repeats 24 times>) at layout_swap.c:15
+15	}
+=> 0xaaaaaaaa085c <check+116>:	nop
+   0xaaaaaaaa0860 <check+120>:	ldp	x29, x30, [sp], #48
+0x0000aaaaaaaa0860	15	}
+
+=== 4. AFTER ldp (check) ===
+x29            0xffffffffe980      281474976704896
+x30            0xaaaaaaaa085c      187649984432220
+sp             0xffffffffe980      0xffffffffe980
+0x0000aaaaaaaa0864	15	}
+
+=== 5. AFTER ret (check) ===
+pc             0xaaaaaaaa0864      0xaaaaaaaa0864 <check+124>
+x29            0xffffffffe9b0      281474976704944
+
+=== 6. CONTINUE TO FAULT ===
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000fffff7e02f00 in __libc_start_call_main (main=main@entry=0xaaaaaaaa0868 <main>, argc=argc@entry=2, argv=argv@entry=0xffffffffeb58)
+    at ../sysdeps/nptl/libc_start_call_main.h:59
+⚠️ warning: 59	../sysdeps/nptl/libc_start_call_main.h: No such file or directory
+pc             0xfffff7e02f00      0xfffff7e02f00 <__libc_start_call_main+96>
+x29            0x4141414141414141  4702111234474983745
+x30            0xfffff7e02f00      281474840407808
+#0  0x0000fffff7e02f00 in __libc_start_call_main (main=main@entry=0xaaaaaaaa0868 <main>, argc=argc@entry=2, argv=argv@entry=0xffffffffeb58)
+    at ../sysdeps/nptl/libc_start_call_main.h:59
+#1  0x0000fffff7e0305c [PAC] in __libc_start_main_impl (main=0xaaaaaaaa0868 <main>, argc=2, argv=0xffffffffeb58, init=<optimized out>, fini=<optimized out>, 
+    rtld_fini=<optimized out>, stack_end=<optimized out>) at ../csu/libc-start.c:360
+#2  0x0000aaaaaaaa06f0 [PAC] in _start ()

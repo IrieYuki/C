@@ -1,0 +1,29 @@
+Reading symbols from ./callchain...
+Breakpoint 1 at 0x7b4: file callchain.c, line 5.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/aarch64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, level3 (depth=3) at callchain.c:5
+5	    int local3 = 3;
+
+=== level3 ===
+$1 = (int *) 0xffffffffe97c
+x29            0xffffffffe950      281474976704848
+
+=== level2 ===
+#1  0x0000aaaaaaaa0818 in level2 (depth=2) at callchain.c:13
+13	    level3(depth + 1);
+$2 = (int *) 0xffffffffe9ac
+x29            0xffffffffe980      281474976704896
+
+=== level1 ===
+#2  0x0000aaaaaaaa085c in level1 (depth=1) at callchain.c:20
+20	    level2(depth + 1);
+$3 = (int *) 0xffffffffe9dc
+x29            0xffffffffe9b0      281474976704944
+
+=== main ===
+#3  0x0000aaaaaaaa0890 in main () at callchain.c:27
+27	    level1(1);
+$4 = (int *) 0xffffffffe9fc
+x29            0xffffffffe9e0      281474976704992
